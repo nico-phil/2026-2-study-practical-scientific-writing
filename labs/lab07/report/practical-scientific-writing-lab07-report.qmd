@@ -243,12 +243,6 @@ This is a theorem.
 
 Также в enumerate
 
-![Первый слайд](image/img5-1.png){#fig-001 width=70%}
-
-![Второй слайд](image/img5-2.png){#fig-001 width=70%}
-
-![Третий слайд](image/img5-3.png){#fig-001 width=70%}
-
 ```latex
 \begin{frame}{Title}
 \begin{enumerate}
@@ -260,6 +254,14 @@ This is a theorem.
 \end{enumerate}
 \end{frame}
 ```
+
+![Первый слайд](image/img5-1.png){#fig-001 width=70%}
+
+![Второй слайд](image/img5-2.png){#fig-001 width=70%}
+
+![Третий слайд](image/img5-3.png){#fig-001 width=70%}
+
+
 
 ### Uncover
 С помощью команды` \uncover` можно точно определить, когда именно появится каждая часть слайда. Эта команда предоставляет больше гибкости, чем команда `\pause`.
@@ -282,6 +284,16 @@ of $Z$ .}
 \uncover<5->{with \`\`cow is an element of
 $Z$''.}
 ```
+
+![Первый слайд](image/img6-1.png){#fig-001 width=70%}
+
+![Второй слайд](image/img6-2.png){#fig-001 width=70%}
+
+![Третий слайд](image/img6-3.png){#fig-001 width=70%}
+
+![Четвертый слайд](image/img6-4.png){#fig-001 width=70%}
+
+![Пятый слайд](image/img6-5.png){#fig-001 width=70%}
 
 Также можно использовать `\uncover` в окружении align.
 
@@ -333,7 +345,7 @@ $Z$''.}
 
 ### Layout
 
-Ранее мы использовали тему Copenhagen для Beamer. Другие темы можно найти в [@pipping_beamer_matrix]. Попробуйте добавить следующие строки в преамбулу.
+Ранее мы использовали тему Copenhagen для Beamer. Другие темы можно найти в [@pipping_beamer_matrix].
 
 ```latex
 \usetheme{Warsaw}
@@ -642,7 +654,7 @@ text has changed colour, \color{black} and then we are back to normal.}
 - Создание постеров с использованием a0poster, beamerposter и tikzposter.
 - Организация содержимого с помощью колонок и блоков.
 - Размещение изображений, таблиц и графических объектов TikZ.
-- Настройка размеров шрифтов и цветов текста.
+
 
 
 # Заключение
