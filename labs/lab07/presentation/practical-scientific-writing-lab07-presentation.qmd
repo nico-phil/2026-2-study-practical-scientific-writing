@@ -1,0 +1,508 @@
+---
+## Author
+author:
+  name: Филибер Никола
+  degrees: Магистратура
+  orcid: 0000-0000-0000-0000
+  email: 1132259430@rudn.ru
+  affiliation:
+    - name: Российский университет дружбы народов
+      country: Российская Федерация
+      postal-code: 117198
+      city: Москва
+      address: ул. Миклухо-Маклая, д. 6
+## Title
+title: "Презентация в LaTex"
+subtitle: "Computer Skills for Scientific Writing"
+license: CC BY
+date: today
+date-format: "YYYY-MM-DD" # Example: 2025-09-06
+---
+
+# Информация
+
+## Докладчик
+
+:::::::::::::: {.columns align=center}
+::: {.column width="70%"}
+
+  * Филибер Никола
+  * ст., Магистран
+  * Магистран кафедры теории вероятностей и кибербезопасности
+  * Российский университет дружбы народов им. П. Лумумбы
+  * [1132259430@rudn.ru](mailto:1132259430@rudn.ru)
+
+
+:::
+::: {.column width="30%"}
+
+![](./image/me.jpeg)
+
+:::
+::::::::::::::
+
+# Вводная часть
+
+## Актуальность
+
+Создание презентаций и научных постеров в LaTeX позволяет структурировать информацию, настраивать её визуальное оформление и наглядно представлять результаты научных исследований.
+
+
+
+## Цели и задачи
+
+- Цель:
+    - Освоить методы создания и оформления презентаций и научных постеров в LaTeX
+- Задачи:
+    - Изучить структуру и основные элементы презентаций в LaTeX с использованием класса beamer.
+
+    - Освоить способы последовательного отображения элементов слайдов и настройки их оформления.
+
+    - Изучить методы создания и оформления научных постеров с использованием классов a0poster tikzposter и пакета beamerposter
+
+
+## Материалы и методы
+
+- Процессор Latex
+- cli pdflatex
+- git
+- github
+- Процессор `pandoc` (как часть `quarto`) для входного формата Markdown
+- Автоматизация процесса создания: `Makefile`
+
+
+
+# Выполнение лабораторной работы
+
+## Пустая Презентация(beamer)
+
+```latex
+\documentclass{beamer}
+\usetheme{Copenhagen}
+\author{Bert}
+\title{A tale of two primes}
+\begin{document}
+\end{document}
+```
+##
+![Пустая Презентация](image/img1.png){#fig-001 width=60%}
+
+## Frame
+Для создания слайдов можно использовать окружение frame, передав заголовок слайда в качестве единственного аргумента.
+
+Здесь представлены титульный слайд и два слайда, содержащие заголовок и текст.
+
+##
+```latex
+\documentclass{beamer}
+\usetheme{Copenhagen}
+\author{Bert}
+\title{A tale of two primes}
+
+\begin{document}
+\begin{frame}
+\titlepage
+\end{frame}
+\begin{frame}{Article}
+Some text about the article.
+\end{frame}
+\begin{frame}{Mathematica}
+A helpful tool for mathematicians.
+\end{frame}
+\end{document}
+```
+##
+![Титульный слайд](image/img2-1.png){#fig-001 width=60%}
+
+##
+![Первый слайд](image/img2-2.png){#fig-001 width=60%}
+
+##
+![Второй слайд](image/img2-3.png){#fig-001 width=60%}
+
+##
+Для упорядочивания информации в презентации используем окружения `block`, `columns`, `enumerate` и `itemize`. 
+
+Окружение `block` - это специфический для класса `beamer` элемент, который можно использовать следующим образом:
+
+##
+```latex
+\begin{frame}{Article}
+\begin{block}{Example}
+This is an example of a block.
+\end{block}
+\begin{block}{Euclid's theorem}
+This is a theorem.
+\end{block}
+\end{frame}
+```
+##
+![использоваyние окружения block](image/img3.png){#fig-001 width=60%}
+
+##
+Заголовок блока можно удалить, добавив пустую группу `{}` после
+`\begin{block}`.
+
+## Pauses
+Чтобы элементы слайда появлялись по очереди, можно использовать `\pause`.
+
+##
+```latex
+\documentclass{beamer}
+\usetheme{Copenhagen}
+\author{Bert}
+\title{A tale of two primes}
+\begin{document}
+\begin{frame}{Article}
+  \begin{block}{Definition}
+  This is a definition.
+  \end{block}
+  \pause
+  \begin{block}{Euclid's theorem}
+  This is a theorem.
+  \end{block}
+\end{frame}
+\end{document}
+```
+##
+![Первый слайд](image/img4-1.png){#fig-001 width=60%}
+
+##
+![Второй слайд](image/img4-2.png){#fig-001 width=60%}
+
+##
+![Третий слайд](image/img4-3.png){#fig-001 width=50%}
+
+## 
+Можно использовать окружение enumerate для нумерованного сприска
+
+##
+```latex
+\begin{frame}{Title}
+\begin{enumerate}
+\item Element
+\pause
+\item Element
+\pause
+\item Element
+\end{enumerate}
+\end{frame}
+```
+##
+![Первый слайд](image/img5-1.png){#fig-001 width=60%}
+
+##
+![Второй слайд](image/img5-2.png){#fig-001 width=60%}
+
+##
+![Третий слайд](image/img5-3.png){#fig-001 width=60%}
+
+
+## Uncover
+С помощью команды` \uncover` можно точно определить, когда именно появится каждая часть слайда. Эта команда предоставляет больше гибкости, чем команда `\pause`.
+Ниже приведен пример того, как можно использовать команду `\uncover`.
+
+##
+```latex
+\begin{frame}
+\frametitle{Sets}
+A \alert{set} is a collection of objects.\uncover<2->{ For
+example:
+\[
+Z=\{\text{cow},\text{pig},\text{elephant}\}.}
+\]
+\uncover<3->{We call the objects in $Z$ the \alert{elements} 
+of $Z$ .}
+\uncover<4->{ We write↪
+\[
+\]}
+\text{cow} \in Z
+\uncover<5->{with \`\`cow is an element of
+$Z$''.}
+```
+##
+![Первый слайд](image/img6-1.png){#fig-001 width=70%}
+
+##
+![Второй слайд](image/img6-2.png){#fig-001 width=70%}
+
+##
+![Третий слайд](image/img6-3.png){#fig-001 width=70%}
+
+##
+![Четвертый слайд](image/img6-4.png){#fig-001 width=70%}
+
+##
+![Пятый слайд](image/img6-5.png){#fig-001 width=70%}
+
+## Layout
+Ранее мы использовали тему Copenhagen для Beamer. Другие темы можно найти в `https://hartwork.org/beamer-theme-matrix/`
+
+## Posters
+
+Существует множество различных способов задать общую структуру постера в LaTeX.
+
+1. the a0poster documentclass
+
+2. the beamerposter package for the beamer documentclass
+
+3. the tikzposter documentclass
+
+## The a0poster documentclass
+Для создания постера с использованием класса a0poster необходимо начать документ со следующего кода:
+
+```latex
+\documentclass[a0, portrait]{a0poster}
+```
+Параметры класса документа определяют размер и ориентацию постера:
+
+- a0 — формат бумаги A0;
+
+- portrait — вертикальная ориентация;
+
+- landscape — горизонтальная ориентация.
+
+##
+Следующий шаг - подключение необходимых пакетов, таких как babel, graphicx и tikz. 
+Для разделения содержимого постера на колонки используется пакет multicol.
+
+```latex
+\usepackage{multicol}
+\columnsep=100pt
+```
+
+Параметр `\columnsep` определяет расстояние между колонками.
+
+## создание заголовка (окружение minipage)
+
+```latex
+\begin{minipage}{.7\textwidth}
+\VeryHuge Look I'm making a poster \\ [0.75cm]
+\Large Ostap S. Bender \\
+\Large RUDN University
+\end{minipage}
+%
+\begin{minipage}{.3\textwidth}
+\includegraphics[]{instituteLogo.png}
+\end{minipage}
+```
+##
+![заголовка постера](image/img8.png){#fig-001 width=70%}
+
+##
+В постер можно вставлять изображения, таблицы и графические объекты tikzpicture. Однако вместо окружения figure необходимо использовать окружение center.
+
+##
+```latex
+\documentclass[a0, portrait]{a0poster}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{tikz} 
+\usepackage{caption}
+\columnsep=100pt
+\begin{document}
+\begin{minipage}{.7\textwidth}
+\VeryHuge Look I'm making a poster \\ [0.75cm]
+\Large Ostap S. Bender \\
+\Large RUDN University
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\includegraphics[scale=0.5]{logo.png}
+\end{minipage}
+```
+
+##
+```latex
+\begin{center}
+\includegraphics[]{hist.png}
+\captionof{figure}{histogram}
+\end{center}
+%
+\begin{center}
+\begin{tikzpicture}
+\draw[->, thick] (0,0) -- (3,0) node[right] {$x$};
+\draw[->, thick] (0,0) -- (0,3) node[above] {$y$};
+\draw[blue, thick] (0,0) circle (1.5);
+\fill[red] (1.5,0) circle (2pt);
+\end{tikzpicture}
+\captionof{figure}{...}
+\end{center}
+\end{document}
+```
+##
+![изображения и графические объекты tikzpicture](image/img9.png){#fig-001 width=70%}
+
+## The beamerposter package for the beamer documentclass
+Для создания постеров с использованием пакета beamerposter необходимо использовать класс документов beamer.
+```latex
+\documentclass[xcolor={svgnames}]{beamer}
+\usetheme{...}
+\usecolortheme{...}
+\usepackage[orientation=portrait,size=a0,scale=1.4]{beamerposter}
+```
+
+В отличие от обычной презентации, содержимое постера размещается в одном окружении frame
+
+##
+```latex
+\documentclass[xcolor={svgnames}]{beamer}
+\usepackage[orientation=portrait,size=a0,scale=1.4]{beamerposter}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{tikz} 
+\usepackage{caption}
+\usetheme{Berlin}
+\usecolortheme{beetle}
+\title{Look I'm making a poster}
+\author{Ostap S. Bender}
+\institute{RUDN University}
+```
+##
+```latex
+\begin{document}
+\begin{frame}
+    \begin{center}
+    \includegraphics[]{hist.png}
+    \captionof{figure}{histogram}
+    \end{center}
+    %
+    \begin{center}
+    \includegraphics[]{norm_dist.png}
+    \captionof{figure}{normal distriubtion}
+    \end{center}
+\end{frame}
+
+\end{document}
+```
+##
+![beamerposter](image/img10.png){#fig-001 width=70%}
+
+## создание колонок
+Для создания колонок в beamerposter используется окружение columns. Колонки могут иметь различную ширину и располагаться друг под другом или быть вложенными.
+
+
+```latex
+\begin{columns}
+\begin{column}{.33\textwidth}
+...
+\end{column}
+%
+\begin{column}{.33\textwidth}
+...
+\end{column}
+%
+\begin{column}{.33\textwidth}
+...
+\begin{column}
+\end{columns}
+%
+\begin{columns}
+\begin{column}{.7\textwidth}
+...
+\end{column}
+%
+\begin{column}{.3\textwidth}
+...
+\end{column}
+\end{columns}
+```
+
+## The tikzposter documentclass
+Для создания постера с использованием класса tikzposter необходимо начать документ со следующего кода
+```latex
+\documentclass[24pt, a0paper, portrait]{tikzposter}
+\usetheme{...}
+```
+
+Параметры класса документа:
+
+- 24pt — размер шрифта;
+
+- a0paper — формат бумаги A0;
+
+- portrait — вертикальная ориентация постера.
+
+Далее подключаются необходимые пакеты и выбирается тема оформления
+
+##
+```latex
+\documentclass[24pt, a0paper, portrait]{tikzposter}
+\usetheme{Wave}
+\title{Look I'm making a poster}
+\author{Ostap S. Bender}
+\institute{RUDN University}
+\begin{document}
+\maketitle
+
+\end{document}
+```
+##
+![tikzposter Wave](image/img11.png){#fig-001 width=70%}
+
+##
+- Для создания колонок в tikzposter, как и в beamerposter, используется окружение columns. 
+
+- Однако вместо окружения column применяется команда `\column{width}`
+
+- В отличие от beamerposter, класс tikzposter не поддерживает вложенные окружения columns. Для разделения колонки на несколько внутренних колонок необходимо использовать пакет multicol.
+
+##
+```latex
+\begin{columns}
+\column{.33}
+...
+%
+\column{.33}
+...
+%
+\column{.33}
+...
+\end{columns}
+%
+\begin{columns}
+```
+##
+Всё содержимое постера должно размещаться внутри блоков
+```latex
+\block{title}{content}
+```
+
+##
+В постер tikzposter, можно вставлять изображения, таблицы и графические объекты tikzpicture. Для их размещения вместо окружения figure используется окружение center.
+
+##
+```latex
+\documentclass[24pt, a0paper, portrait]{tikzposter}
+\usepackage{graphicx}
+\usepackage{caption}
+\usetheme{Wave}
+\title{Look I'm making a poster}
+\author{Ostap S. Bender}
+\institute{RUDN University}
+\begin{document}
+\maketitle
+\block{High Performance Computing}{
+    \begin{center}
+    \includegraphics[]{hist.png}
+    \captionof{figure}{Pseudorandom numbers}
+    \end{center}
+}
+\end{document}
+```
+##
+![tikzposter](image/img12.png){#fig-001 width=70%}
+
+# Результаты
+
+Освоены следующие возможности:
+
+- Создание презентаций с использованием класса beamer.
+- Управление последовательным отображением элементов слайдов.
+- Настройка тем оформления и цветовых схем.
+- Создание постеров с использованием a0poster, beamerposter и tikzposter.
+- Организация содержимого с помощью колонок и блоков.
+- Размещение изображений, таблиц и графических объектов TikZ.
+
+# Заключение
+
+В ходе лабораторной работы были освоены основные методы создания и оформления презентаций и постеров в LaTeX.
