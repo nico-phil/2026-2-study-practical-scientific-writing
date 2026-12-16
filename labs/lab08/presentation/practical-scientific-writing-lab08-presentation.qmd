@@ -1,0 +1,308 @@
+---
+## Author
+author:
+  name: Филибер Никола
+  degrees: Магистратура
+  orcid: 0000-0000-0000-0000
+  email: 1132259430@rudn.ru
+  affiliation:
+    - name: Российский университет дружбы народов
+      country: Российская Федерация
+      postal-code: 117198
+      city: Москва
+      address: ул. Миклухо-Маклая, д. 6
+## Title
+title: "Создание диаграмм и рисунков в Latex."
+subtitle: "Computer Skills for Scientific Writing"
+license: CC BY
+date: today
+date-format: "YYYY-MM-DD" # Example: 2025-09-06
+---
+
+# Информация
+
+## Докладчик
+
+:::::::::::::: {.columns align=center}
+::: {.column width="70%"}
+
+  * Филибер Никола
+  * ст., Магистран
+  * Магистран кафедры теории вероятностей и кибербезопасности
+  * Российский университет дружбы народов им. П. Лумумбы
+  * [1132259430@rudn.ru](mailto:1132259430@rudn.ru)
+
+
+:::
+::: {.column width="30%"}
+
+![](./image/me.jpeg)
+
+:::
+::::::::::::::
+
+# Вводная часть
+
+## Актуальность
+
+Программное создание графических объектов в LaTeX обеспечивает точность построения, воспроизводимость результатов и единообразие оформления научных и технических документов.
+
+
+## Цели и задачи
+
+- Цель:
+    - Освоить основные методы создания графиков, диаграмм и рисунков в LaTeX с использованием пакета TikZ.
+
+- Задачи:
+  - Построить граф с использованием узлов, линий, стрелок и кривых средствами TikZ.
+
+  - Построить графики экспоненциальной и логарифмической функций.
+
+  - Реализовать построение нескольких итераций ковра Серпинского с использованием рекурсии.
+
+## Материалы и методы
+
+- Процессор Latex
+- cli pdflatex
+- git
+- github
+- Процессор `pandoc` (как часть `quarto`) для входного формата Markdown
+- Автоматизация процесса создания: `Makefile`
+
+
+
+# Выполнение лабораторной работы
+
+## Построение прямых линий между заданными координатами с помощью команды `\draw`.
+```latex
+\begin{tikzpicture}
+\draw (-1,0) -- (3,10pt) -- (35:3);
+\end{tikzpicture}
+```
+##
+![Построение прямых линий](image/img1.png){#fig-001 width=70%}
+
+## Изменение стиля линий
+```latex
+\begin{tikzpicture}
+\draw[->] (-1,0) -| (3,10pt);
+\draw[red] (3,10pt) -- (35:3);
+\end{tikzpicture}
+```
+##
+![Построение прямых линий](image/img2.png){#fig-001 width=70%}
+
+## Построение кривых линий.
+```latex
+\begin{tikzpicture}
+\draw (-1,0) to (5,1);
+\draw[green] (-1,0) to[out=90,in=135] (5,1);
+\draw[cyan] (-1,0) .. controls (0,-2) .. (5,1);
+\end{tikzpicture}
+```
+##
+![Построение прямых линий](image/img3.png){#fig-001 width=70%}
+
+Соединение координат с помощью оператора to вместо --, позволяющего задавать дополнительные параметры соединения.
+
+
+## Точечная линия (dotted)
+```latex
+\begin{tikzpicture}
+\draw[dotted,gray] (-1,0) -- (5,1);
+\draw (-1,0) .. controls (0,-2) and (4,2) .. (5,1);
+\end{tikzpicture}
+```
+##
+![Точечная линия](image/img4.png){#fig-001 width=70%}
+
+## Создание узлов с помощью команды `\node`
+```latex
+\begin{tikzpicture}[scale=3]
+\draw (0,0) node {hello} -- (1,1) node {world};
+\end{tikzpicture}
+```
+##
+![Создание узлов](image/img5.png){#fig-001 width=70%}
+
+##
+Масштабирование рисунка с помощью параметра `scale=3` и настройка расположения узлов на линиях с помощью дополнительных параметров команды node.
+
+##
+```latex
+\begin{tikzpicture}[scale=3]
+\draw (0,0) -- (1,1) node[midway]{A} node[pos=0.75,above]{B} node[right]{C};
+\end{tikzpicture}
+```
+##
+![настройка расположения узлов](image/img6.png){#fig-001 width=70%}
+
+## Размещение математических формул внутри узлов и оформление узлов с помощью геометрических фигур.
+
+```latex
+\begin{tikzpicture}[scale=3]
+\draw (0,0) node[circle, draw]{$\sum_{i=1}^{n}n^2$} -- (1,1)
+node[rectangle,draw]{$\frac{1}{\sqrt{2}}$};
+\end{tikzpicture}
+```
+##
+![Формул внутри узлов](image/img7.png){#fig-001 width=70%}
+
+## Предварительное определение именованных узлов для построения линий между их границами, а не между центрами.
+```latex
+\begin{tikzpicture}[scale=3]
+% define nodes
+\node[circle,draw] (label1) at (0,0) {$\sum_{i=1}^{n}n^2$};
+\node[rectangle,draw] (label2) at (1,1)
+{$\frac{1}{\sqrt{2}}$};
+% draw the line
+\draw (label1) -- (label2);
+\end{tikzpicture}
+```
+##
+![Формул внутри узлов](image/img8.png){#fig-001 width=70%}
+
+
+## Построение графиков математических функций.
+```latex
+\begin{tikzpicture}
+\draw [domain=-2:2] plot (\x, {pow(\x,2});
+\end{tikzpicture}
+```
+##
+![Построение прямых линий](image/img9.png){#fig-001 width=70%}
+
+## Добавление координатных осей и подписей к графику функции.
+```latex
+\begin{tikzpicture}[scale=1.5]
+% Draw the x and y axis, label the axes and the origin
+\draw[gray, ->] (-2,0) -- (2,0) node[right]{$x$}
+↪
+node[pos=0.53, below]{$O$};
+\draw[gray, ->] (0,-1) -- (0,1) node[above]{$y$};
+\draw[fill,gray] (0,0) circle [radius=1pt];
+% Plot the curve
+\draw[blue, thick] [domain=-2:2, samples=150] plot (\x,
+{cos(pi*\x r)})↪
+node[right]{$y = \cos(x)$};
+% Note: the r in the argument of the cosine signifies that
+we enter \x in radians↪
+\end{tikzpicture}
+```
+##
+![координатны осей и подписей к графику функции](image/img10.png){#fig-001 width=70%}
+
+
+## Использование циклов `\foreach ... in ...` для быстрого построения сложных графических объектов.
+```latex
+\begin{tikzpicture}[scale=0.75]
+\foreach \x in {0,1,2,3}
+\draw[red,thick] (0,\x) circle [radius=\x+1];
+\end{tikzpicture}
+```
+
+## Построение графа. Создание узлов и связей между ними с использованием различных форм, цветов, стрелок и кривых.
+
+```latex
+\documentclass[border=1cm]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}
+    \node[circle, fill=green, draw] at (0,0) (a) {A};
+    \node[circle, double, draw] at (-2,-1) (b) {B};
+    \node[circle, fill=green, draw] at (-2,-3) (c) {C};
+    \node[circle, double,draw] at (0,-4) (d) {D};
+    \node[circle, fill=green, draw] at (2,-3) (e) {E};
+    \node[circle, double, draw] at (3,-1) (f) {F};
+
+    \draw[red] (a) to[out=145, in=45]  (b);
+    \draw[cyan, very thick] (b) to[out=-100, in=100]  (c);
+    \draw[cyan, very thick] (c) to[out=-45, in=120]  (d);
+    \draw[red] (d) to[out=45, in=225] node[midway, blue]{$\sqrt{2}$}  (a);
+    \draw[red] (a) to[out=45, in=90]  (e);
+    \draw[blue,dotted, ultra thick] (b) --  (f) node[midway, above,blue]{6};
+    \draw[blue,dotted, very thick] (b) --  (d) node[midway, left,blue]{2};;
+    \draw[blue,dotted, very thick] (d) --  (f) node[midway, right ,blue]{4};
+\end{tikzpicture}
+\end{document}
+```
+##
+![Построение графа](image/img11.png){#fig-001 width=70%}
+
+## Создание координатных осей и графиков экспоненциальной и логарифмической функций.
+
+```latex
+\documentclass[border=1cm]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}
+    % axis
+    \draw[gray, ->] (-2,0) -- (2,0) node[right]{$x$} node[pos=0.53, below]{$O$};
+    \draw[gray, ->] (0,-4) -- (0,4) node[above]{$y$};
+    \draw[fill,gray] (0,0) circle [radius=1pt];
+
+    % Plot the curve
+    \draw[blue, thick] [domain=-2:2, samples=150] plot (\x, {exp(\x)}) node[right]{$y = e^{x}$};
+    \draw[gray] (0.1,1) -- (-0.1, 1) node[left]{$y=1$};
+    
+    \draw[gray, thick] [domain=0.1:2, samples=150] plot (\x, {ln(\x)}) node[right]{$y = ln(x)$}; 
+    \draw[gray] (1,0.1) -- (1,-0.1) node[right]{$x=1$};
+
+\end{tikzpicture}
+\end{document}
+```
+##
+![Построение графиков функций](image/img12.png){#fig-001 width=70%}
+
+## Построение ковра Серпинского
+```latex
+\documentclass[border=1cm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{math}
+% Define a equilateral triangle with lower left corner at coordinate #1 and
+% with length of the sides #2
+\newcommand\Triangle[2]{
+    \draw #1 coordinate(a) -- ++(0:#2) coordinate(b) ;
+    \draw (a) -- ++(60:#2) coordinate(c);
+    \fill (a) -- (b) -- (c) -- cycle;
+}
+\begin{document}
+\begin{tikzpicture}
+\tikzmath{
+    % Define the recursive function sierpinski
+    function sierpinski(\x, \y, \s, \d) {
+        if (\d == 0) then {
+        % Draw a triangle lower left corner at (\x, \y), length \s
+            { \Triangle{(\x,\y)}{\s}; };
+        } else {
+            % Rescale the length of the sides and choose correct coords
+            % for the next triangles
+            \u1 = 0.25*\s;
+            \u2 = \u1*sqrt(3);
+            \u3 = 0.5*\s;
+            sierpinski(\x,\y,\u3,\d-1);
+            sierpinski(\x+\u3,\y,\u3,\d-1);
+            sierpinski(\x+\u1,\y+\u2,\u3,\d-1);
+        };
+    };
+```
+```latex
+    % Let the length of the sides of the base triangle be 4, and generate 6 figures↪
+    \S = 4;
+    for \d in {0,...,5}{
+        % To situate all plots nicely under and next to each other, define the coords
+        % of the lower left corners preemptively
+        \x = (\S+1)*mod(\d,2);
+        \y = int(\d/2) * (\S+1);
+        sierpinski(\x,-\y,\S,\d);
+    };
+}
+\end{tikzpicture}
+\end{document}
+```
+##
+![Построение ковра Серпинского](image/img13.png){#fig-001 width=70%}
+
+
+# Заключение
+В ходе лабораторной работы освоены основные методы программного создания графических объектов в LaTeX с использованием пакета TikZ. Получены практические навыки построения графов, графиков функций и фрактальных структур. Цель работы достигнута, поставленные задачи выполнены.
