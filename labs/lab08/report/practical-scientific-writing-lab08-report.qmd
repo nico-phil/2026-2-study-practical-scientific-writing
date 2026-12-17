@@ -227,6 +227,52 @@ we enter \x in radians↪
 \end{tikzpicture}
 ```
 
+## Построение ковра Серпинского. Создание фрактальной структуры с использованием циклов и рекурсивных функций.
+```latex
+\documentclass[border=1cm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{math}
+% Define a equilateral triangle with lower left corner at coordinate #1 and
+% with length of the sides #2
+\newcommand\Triangle[2]{
+    \draw #1 coordinate(a) -- ++(0:#2) coordinate(b) ;
+    \draw (a) -- ++(60:#2) coordinate(c);
+    \fill (a) -- (b) -- (c) -- cycle;
+}
+\begin{document}
+\begin{tikzpicture}
+\tikzmath{
+    % Define the recursive function sierpinski
+    function sierpinski(\x, \y, \s, \d) {
+        if (\d == 0) then {
+        % Draw a triangle lower left corner at (\x, \y), length \s
+            { \Triangle{(\x,\y)}{\s}; };
+        } else {
+            % Rescale the length of the sides and choose correct coords
+            % for the next triangles
+            \u1 = 0.25*\s;
+            \u2 = \u1*sqrt(3);
+            \u3 = 0.5*\s;
+            sierpinski(\x,\y,\u3,\d-1);
+            sierpinski(\x+\u3,\y,\u3,\d-1);
+            sierpinski(\x+\u1,\y+\u2,\u3,\d-1);
+        };
+    };
+    % Let the length of the sides of the base triangle be 4, and generate 6 figures↪
+    \S = 4;
+    for \d in {0,...,5}{
+        % To situate all plots nicely under and next to each other, define the coords
+        % of the lower left corners preemptively
+        \x = (\S+1)*mod(\d,2);
+        \y = int(\d/2) * (\S+1);
+        sierpinski(\x,-\y,\S,\d);
+    };
+}
+\end{tikzpicture}
+\end{document}
+```
+![Построение ковра Серпинского](image/img13.png){#fig-001 width=70%}
+
 ## Построение графа. Создание узлов и связей между ними с использованием различных форм, цветов, стрелок и кривых.
 
 ```latex
@@ -280,51 +326,56 @@ we enter \x in radians↪
 
 ![Построение графиков функций](image/img12.png){#fig-001 width=70%}
 
-## Построение ковра Серпинского. Создание фрактальной структуры с использованием циклов и рекурсивных функций.
+
+## Построение ковра Серпинского
 ```latex
 \documentclass[border=1cm]{standalone}
+
 \usepackage{tikz}
 \usetikzlibrary{math}
-% Define a equilateral triangle with lower left corner at coordinate #1 and
-% with length of the sides #2
-\newcommand\Triangle[2]{
-    \draw #1 coordinate(a) -- ++(0:#2) coordinate(b) ;
-    \draw (a) -- ++(60:#2) coordinate(c);
-    \fill (a) -- (b) -- (c) -- cycle;
+
+\newcommand\Square[2]{
+    \fill #1 rectangle ++(#2,#2);
 }
+```
+## 
+```latex
 \begin{document}
 \begin{tikzpicture}
 \tikzmath{
-    % Define the recursive function sierpinski
-    function sierpinski(\x, \y, \s, \d) {
+    % Define the recursive function
+    function sierpinski(\x,\y,\s,\d) {
         if (\d == 0) then {
-        % Draw a triangle lower left corner at (\x, \y), length \s
-            { \Triangle{(\x,\y)}{\s}; };
+            { \Square{(\x,\y)}{\s} };
         } else {
-            % Rescale the length of the sides and choose correct coords
-            % for the next triangles
-            \u1 = 0.25*\s;
-            \u2 = \u1*sqrt(3);
-            \u3 = 0.5*\s;
-            sierpinski(\x,\y,\u3,\d-1);
-            sierpinski(\x+\u3,\y,\u3,\d-1);
-            sierpinski(\x+\u1,\y+\u2,\u3,\d-1);
+            sierpinski(\x,\y,\s/3,\d-1);
+            sierpinski(\x+\s/3,\y,\s/3,\d-1);
+            sierpinski(\x+2*\s/3,\y,\s/3,\d-1);
+            sierpinski(\x,\y+\s/3,\s/3,\d-1);
+            sierpinski(\x+2*\s/3,\y+\s/3,\s/3,\d-1);
+            sierpinski(\x,\y+2*\s/3,\s/3,\d-1);
+            sierpinski(\x+\s/3,\y+2*\s/3,\s/3,\d-1);
+            sierpinski(\x+2*\s/3,\y+2*\s/3,\s/3,\d-1);
         };
     };
-    % Let the length of the sides of the base triangle be 4, and generate 6 figures↪
+```
+##
+```latex
+    % Initial square size
     \S = 4;
-    for \d in {0,...,5}{
-        % To situate all plots nicely under and next to each other, define the coords
-        % of the lower left corners preemptively
+    % Generate iterations
+    for \d in {0,...,4}{
         \x = (\S+1)*mod(\d,2);
-        \y = int(\d/2) * (\S+1);
+        \y = int(\d/2)*(\S+1);
         sierpinski(\x,-\y,\S,\d);
     };
 }
 \end{tikzpicture}
 \end{document}
 ```
-![Построение ковра Серпинского](image/img13.png){#fig-001 width=70%}
+##
+![Построение ковра Серпинского](image/img14.png){#fig-001 width=70%}
+
 
 # Результаты
 
