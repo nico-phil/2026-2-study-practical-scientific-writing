@@ -1,0 +1,129 @@
+\documentclass[preprint,12pt,numbers]{elsarticle}
+%% Пакет amsmath предоставляет различные окружения для математических формул.
+\usepackage{amsmath}
+\usepackage{booktabs}
+% Пакет microtype Улучшение типографики и качества вёрстки текста.
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{hyperref}
+
+\begin{document}
+\begin{frontmatter}
+\title{Development of Task Offloading Criteria in Mobile Edge Computing Systems }
+\author{Nicolas Philibert}
+\affiliation{organization={RUDN University (Peoples’ Friendship University of Russia)},
+            addressline={6 Miklukho-Maklaya Street}, 
+            city={Moscow},
+            postcode={117198}, 
+            country={Russia}
+            \today
+            }
+
+
+\begin{abstract}
+Mobile edge computing (MEC) enables resource-constrained mobile devices to offload 
+computational tasks to nearby edge servers, potentially reducing execution latency and 
+energy consumption. However, the effectiveness of task offloading depends on computational 
+requirements, communication conditions, and resource availability. This research aims to 
+develop mathematical criteria for determining whether a computational task should be 
+executed locally or offloaded to an edge server.
+\end{abstract}
+\begin{keyword}
+    Mobile Edge Computing \sep
+    Task Offloading \sep
+    Offloading Criteria \sep
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec1}
+The rapid development of mobile communication technologies, the Internet of Things (IoT), 
+and intelligent applications has led to an increasing demand for computational resources. 
+Modern applications, such as augmented reality, autonomous driving, image recognition, 
+and real-time data processing, require substantial computational capabilities and low 
+response times. However, mobile devices remain constrained by their processing power, 
+memory capacity, and battery life, limiting their ability to execute computationally 
+intensive tasks efficiently \cite{Acheampong2023, patel2014mobile}
+
+\section{Materials and Methods}
+\label{sec2}
+This research adopts a quantitative, simulation-based experimental approach to develop and 
+evaluate task offloading criteria in mobile edge computing (MEC) systems
+\subsection{System Model}
+\label{subsec1}
+\begin{figure}[H]%% параметр размещения
+    \centering%% Для выравнивания изображения по центру.
+    \includegraphics[width=0.8\textwidth]{images/img1.pdf}
+    \caption{MEC Architecture}\label{fig1}
+\end{figure}
+
+The investigated system consists of a set of mobile devices connected to an edge server 
+through wireless communication channels. Each mobile device generates computational tasks 
+that can either be executed locally or transferred to the edge server for remote execution.
+The proposed system model is based on the hierarchical MEC architecture Figure~\ref{fig1} described by \cite{Zhang2022, Shakarami2020}.
+
+The local execution time is expressed as \cite{Sheng2019}:
+\begin{equation}
+     \label{eq4}
+    T^L = d*c/f_m \sep
+\end{equation}
+
+The aggregate arrival rate can be expressed as:
+\begin{align}
+    \lambda_{e} &= \sum_{j=1}^{N} p_j j \notag \\
+      &= p_1 \cdot 1 + p_2 \cdot 2 + \cdots
+         + p_N \cdot N.
+    \label{eq:expected_value}
+\end{align}
+
+This formulation corresponds to the binary offloading problem described by \cite{Sheng2019}
+
+\section{Results and Discussion}
+\label{sec3}
+This section presents the analytical findings obtained from the mathematical models 
+and task offloading criteria developed in \ref{sec2}. The principal objective is 
+to identify the conditions under which remote task execution becomes preferable to 
+local execution in mobile edge computing (MEC) systems.  
+The simulation parameters are presented in Table~\ref{tab:simulation_parameters}.
+
+\begin{table}[H]
+    \centering
+    \caption{Simulation parameters}
+    \label{tab:simulation_parameters}
+    \begin{tabular}{lcc}
+        \toprule
+            Parameter & Value & Unit \\
+        \midrule
+            Mobile CPU frequency & 2 & GHz \\
+            Edge CPU frequency   & 10 & GHz \\
+            Channel bandwidth    & 5 & MHz \\
+            Task size            & 1000 & KB \\
+            Computational load   & 500 & Megacycles \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Figure~\ref{fig2} illustrates the classification of task offloading decisions according to latency and energy differences
+\begin{figure}[H]%% placement specifier
+\centering%% For centre alignment of image.
+\includegraphics[width=0.7\textwidth]{images/img2.png}
+\caption{Classification of task offloading decisions according to latency and energy differences
+}\label{fig2}
+\end{figure}
+
+
+\section{conclusion}
+\label{sec4}
+The primary aim of this research was to develop mathematical criteria for determining 
+whether a computational task should be executed locally on a mobile device or offloaded 
+to an edge server in mobile edge computing (MEC) systems. 
+The analytical findings demonstrate that task offloading does not universally guarantee 
+better performance than local execution. 
+
+\section*{Acknowledgments}
+I would like to express sincere gratitude to Dr. Eduard Sopin for his valuable guidance
+
+\bibliographystyle{unsrt} 
+\bibliography{refs}
+
+\end{document}
